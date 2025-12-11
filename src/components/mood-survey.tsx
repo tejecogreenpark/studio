@@ -43,7 +43,8 @@ export default function MoodSurvey({ onSurveyComplete }: MoodSurveyProps) {
     if (step === 1) {
       isValid = await form.trigger("mood");
       if (isValid) {
-        if (form.getValues("mood") === 'netral/tenang') {
+        const mood = form.getValues("mood");
+        if (mood === 'netral/tenang' || mood === 'bosan') {
           form.setValue("reason", "Tidak Ada Alasan Khusus"); 
           setStep(3);
         } else {
@@ -59,7 +60,8 @@ export default function MoodSurvey({ onSurveyComplete }: MoodSurveyProps) {
   }
 
   function handlePrevStep() {
-    if (form.getValues("mood") === 'netral/tenang' && step === 3) {
+    const mood = form.getValues("mood");
+    if ((mood === 'netral/tenang' || mood === 'bosan') && step === 3) {
       setStep(1);
     } else if (step > 1) {
       setStep(step - 1);
