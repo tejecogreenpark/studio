@@ -4,7 +4,7 @@ export type Goal = 'Merasa terinspirasi' | 'Merasa terhibur tanpa berpikir' | 'M
 
 export interface SurveyData {
     mood: Mood;
-    reason: Reason;
+    reason?: Reason;
     goal: Goal;
 }
 

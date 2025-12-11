@@ -21,7 +21,7 @@ const formSchema = z.object({
   }),
   reason: z.enum(reasonOptions.map((o) => o.value) as [Reason, ...Reason[]], {
     required_error: "Anda harus memilih alasan.",
-  }),
+  }).optional(),
   goal: z.enum(goalOptions.map((o) => o.value) as [Goal, ...Goal[]], {
     required_error: "Anda harus memilih tujuan menonton.",
   }),
@@ -40,16 +40,28 @@ export default function MoodSurvey({ onSurveyComplete }: MoodSurveyProps) {
 
   async function handleNextStep() {
     let isValid = false;
-    if (step === 1) isValid = await form.trigger("mood");
-    if (step === 2) isValid = await form.trigger("reason");
-
-    if (isValid) {
-      setStep(step + 1);
+    if (step === 1) {
+      isValid = await form.trigger("mood");
+      if (isValid) {
+        if (form.getValues("mood") === 'netral/tenang') {
+          form.setValue("reason", "Tidak Ada Alasan Khusus"); 
+          setStep(3);
+        } else {
+          setStep(2);
+        }
+      }
+    } else if (step === 2) {
+      isValid = await form.trigger("reason");
+      if (isValid) {
+        setStep(3);
+      }
     }
   }
 
   function handlePrevStep() {
-    if (step > 1) {
+    if (form.getValues("mood") === 'netral/tenang' && step === 3) {
+      setStep(1);
+    } else if (step > 1) {
       setStep(step - 1);
     }
   }
@@ -64,7 +76,7 @@ export default function MoodSurvey({ onSurveyComplete }: MoodSurveyProps) {
         <Progress value={progressValue} className="w-full mt-4" />
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSurveyComplete)}>
+        <form onSubmit={form.handleSubmit(onSurveyComplete as any)}>
           <CardContent className="p-6 md:p-8 min-h-[300px]">
             {step === 1 && (
               <div className="animate-in fade-in-0 slide-in-from-right-5 duration-500">

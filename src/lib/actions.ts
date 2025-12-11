@@ -6,8 +6,9 @@ import { generateRelatableInsights } from '@/ai/flows/relatable-insights-post-vi
 import { generateWeeklyReportAndRecommendations } from '@/ai/flows/weekly-mood-report-and-recommendations';
 import type { SurveyData, Reason, SurveyEntry } from './types';
 
-const mapReasonToPersonalizedRec = (reason: Reason) => {
+const mapReasonToPersonalizedRec = (reason?: Reason) => {
     if (reason === 'Hubungan') return 'Hubungan (Percintaan, Keluarga, Teman)';
+    if (!reason) return 'Tidak Ada Alasan Khusus';
     return reason;
 };
 
@@ -23,7 +24,7 @@ const mapReasonToWeeklyReport = (reason: Reason) => {
 
 const SurveyDataSchema = z.object({
   mood: z.enum(['senang/bersemangat', 'netral/tenang', 'sedih', 'cemas/stress', 'bosan']),
-  reason: z.enum(['Karier atau Finansial', 'Hubungan', 'Rasa Terjebak atau Kurang Kendali', 'Tidak Ada Alasan Khusus']),
+  reason: z.enum(['Karier atau Finansial', 'Hubungan', 'Rasa Terjebak atau Kurang Kendali', 'Tidak Ada Alasan Khusus']).optional(),
   goal: z.enum(['Merasa terinspirasi', 'Merasa terhibur tanpa berpikir', 'Menangis sepuasnya', 'Merasa lebih baik tentang dunia']),
 });
 
@@ -33,7 +34,7 @@ export async function getMovieRecommendationAction(data: SurveyData) {
       ...validatedData,
       reason: mapReasonToPersonalizedRec(validatedData.reason),
   };
-  return await recommendMovie(mappedData);
+  return await recommendMovie(mappedData as any);
 }
 
 const RelatableInsightsInputSchema = SurveyDataSchema.extend({
@@ -61,8 +62,8 @@ export async function getWeeklyReportAction(data: { weeklySurveyData: SurveyEntr
     const validatedData = WeeklyReportInputSchema.parse(data);
     const mappedEntries = validatedData.weeklySurveyData.map(entry => ({
         mood: entry.mood,
-        reason: mapReasonToWeeklyReport(entry.reason),
+        reason: mapReasonToWeeklyReport(entry.reason!),
         goal: entry.goal,
     }));
-    return await generateWeeklyReportAndRecommendations({ weeklySurveyData: mappedEntries });
+    return await generateWeeklyReportAndRecommendations({ weeklySurveyData: mappedEntries as any });
 }
