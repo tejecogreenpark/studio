@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cinema-background",
+      "description": "A dimly lit, empty cinema hall with red seats.",
+      "imageUrl": "https://images.unsplash.com/photo-1560405177-47dded9830ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaW5lbWElMjBoYWxsfGVufDB8fHx8MTc2NTM1MzMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cinema hall"
+    }
+  ]
 }
