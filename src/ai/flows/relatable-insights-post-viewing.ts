@@ -12,7 +12,7 @@ import {z} from 'genkit';
 
 const RelatableInsightsInputSchema = z.object({
   mood: z.enum(['senang/bersemangat', 'netral/tenang', 'sedih', 'cemas/stress', 'bosan']).describe('The user\'s mood (senang/bersemangat, netral/tenang, sedih, cemas/stress, bosan).'),
-  reason: z.enum(['Karier atau Finansial', 'Hubungan', 'Rasa Terjebak atau Kurang Kendali', 'Tidak Ada Alasan Khusus']).describe('The reason for the user\'s mood (Karier atau Finansial, Hubungan, Rasa Terjebak atau Kurang Kendali, Tidak Ada Alasan Khusus).'),
+  reason: z.enum(['Karier atau Finansial', 'Hubungan (Percintaan, Keluarga, Teman)', 'Rasa Terjebak atau Kurang Kendali', 'Tidak Ada Alasan Khusus']).describe('The reason for the user\'s mood (Karier atau Finansial, Hubungan (Percintaan, Keluarga, Teman), Rasa Terjebak atau Kurang Kendali, Tidak Ada Alasan Khusus).'),
   goal: z.enum(['Merasa terinspirasi', 'Merasa terhibur tanpa berpikir', 'Menangis sepuasnya', 'Merasa lebih baik tentang dunia']).describe('The user\'s viewing goal (Merasa terinspirasi, Merasa terhibur tanpa berpikir, Menangis sepuasnya, Merasa lebih baik tentang dunia).'),
   movieTitle: z.string().describe('The title of the movie the user watched.'),
   movieSummary: z.string().describe('A summary of the movie the user watched.'),

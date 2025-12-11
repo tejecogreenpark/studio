@@ -1,5 +1,5 @@
 import type { Icon as LucideIcon } from 'lucide-react';
-import { Smile, Meh, Frown, BrainCircuit, Clock, Briefcase, Users, Lock, HelpCircle, Lightbulb, Laugh, Droplets, Sparkles } from 'lucide-react';
+import { Smile, Meh, Frown, BrainCircuit, Clock, Briefcase, Users, Lock, HelpCircle, Lightbulb, Laugh, Droplets, Sparkles, Clapperboard } from 'lucide-react';
 import type { Mood, Reason, Goal } from './types';
 
 export const moodOptions: { value: Mood; label: string; icon: LucideIcon }[] = [

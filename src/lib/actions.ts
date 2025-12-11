@@ -1,4 +1,4 @@
-"use server";
+'use server';
 
 import { z } from 'zod';
 import { recommendMovie } from '@/ai/flows/personalized-movie-recommendation';
@@ -39,11 +39,17 @@ export async function getMovieRecommendationAction(data: SurveyData) {
 const RelatableInsightsInputSchema = SurveyDataSchema.extend({
   movieTitle: z.string(),
   movieSummary: z.string(),
+}).partial({
+    reason: true
 });
 
 export async function getRelatableInsightsAction(data: z.infer<typeof RelatableInsightsInputSchema>) {
-  const validatedData = RelatableInsightsInputSchema.parse(data);
-  return await generateRelatableInsights(validatedData);
+    const validatedData = RelatableInsightsInputSchema.parse(data);
+    const mappedData = {
+        ...validatedData,
+        reason: mapReasonToPersonalizedRec(validatedData.reason as Reason),
+    };
+    return await generateRelatableInsights(mappedData as any);
 }
 
 

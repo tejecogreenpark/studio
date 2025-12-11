@@ -35,7 +35,12 @@ const RecommendMovieInputSchema = z.object({
 export type RecommendMovieInput = z.infer<typeof RecommendMovieInputSchema>;
 
 const RecommendMovieOutputSchema = z.object({
-  movieRecommendation: z.string().describe('A personalized movie recommendation based on the user\'s mood, reason, and goal.'),
+  movieTitle: z.string().describe("The title of the recommended movie."),
+  posterUrl: z.string().url().describe("The URL for the movie's poster image."),
+  letterboxdRating: z.number().min(0).max(5).describe("The movie's rating on Letterboxd, out of 5."),
+  year: z.number().int().describe("The year the movie was released."),
+  director: z.string().describe("The director of the movie."),
+  synopsis: z.string().describe("A brief synopsis of the movie."),
 });
 export type RecommendMovieOutput = z.infer<typeof RecommendMovieOutputSchema>;
 
@@ -49,11 +54,13 @@ const prompt = ai.definePrompt({
   output: {schema: RecommendMovieOutputSchema},
   prompt: `You are a movie recommendation expert. Based on the user's mood, the underlying reasons for their mood, and their viewing goals, you will recommend a movie that aligns with their current emotional state and provides the experience they're seeking.
 
+For the recommended movie, you must provide all of the following details: the movie title, a URL for its poster, its Letterboxd rating (out of 5), the release year, the director's name, and a brief synopsis.
+
 Mood: {{{mood}}}
 Reason: {{{reason}}}
 Goal: {{{goal}}}
 
-Movie Recommendation:`,  
+Provide the movie recommendation details:`,
 });
 
 const recommendMovieFlow = ai.defineFlow(

@@ -12,12 +12,13 @@ import RelatableInsights from './relatable-insights';
 import { Loader2 } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
+import type { RecommendMovieOutput } from '@/ai/flows/personalized-movie-recommendation';
 
 type FlowStep = 'survey' | 'recommendation' | 'insights';
 
 export default function MoodFlow() {
   const [surveyData, setSurveyData] = useState<SurveyData | null>(null);
-  const [recommendation, setRecommendation] = useState<string | null>(null);
+  const [recommendation, setRecommendation] = useState<RecommendMovieOutput | null>(null);
   const [insights, setInsights] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [flowStep, setFlowStep] = useState<FlowStep>('survey');
@@ -27,9 +28,9 @@ export default function MoodFlow() {
     setIsLoading(true);
     try {
       const result = await getMovieRecommendationAction(data);
-      if (result.movieRecommendation) {
+      if (result.movieTitle) {
         setSurveyData(data);
-        setRecommendation(result.movieRecommendation);
+        setRecommendation(result);
         addSurveyEntry({ ...data, timestamp: new Date().toISOString() });
         setFlowStep('recommendation');
       } else {
@@ -56,8 +57,8 @@ export default function MoodFlow() {
     try {
       const result = await getRelatableInsightsAction({
         ...surveyData,
-        movieTitle: recommendation,
-        movieSummary: 'Pengguna telah menonton film ini.',
+        movieTitle: recommendation.movieTitle,
+        movieSummary: recommendation.synopsis,
       });
       if (result.insights) {
         setInsights(result.insights);
@@ -98,11 +99,11 @@ export default function MoodFlow() {
   }
 
   if (flowStep === 'recommendation' && recommendation) {
-    return <MovieRecommendation movieTitle={recommendation} onWatched={handleWatchedMovie} onRestart={resetFlow} />;
+    return <MovieRecommendation recommendation={recommendation} onWatched={handleWatchedMovie} onRestart={resetFlow} />;
   }
   
   if (flowStep === 'insights' && insights) {
-    return <RelatableInsights insights={insights} onRestart={resetFlow} movieTitle={recommendation!} />;
+    return <RelatableInsights insights={insights} onRestart={resetFlow} movieTitle={recommendation!.movieTitle} />;
   }
 
   return <MoodSurvey onSurveyComplete={handleSurveyComplete} />;
